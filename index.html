@@ -70,12 +70,15 @@
     }
 
     .menu-button {
+      position: relative;
+      z-index: 2001;
       background: transparent;
       border: none;
       color: white;
-      font-size: 36px;
+      font-size: 32px;
       cursor: pointer;
       padding: 0 10px;
+      pointer-events: auto;
     }
 
     /* DROPDOWN MENU */
@@ -93,10 +96,11 @@
       border-radius: 15px;
       padding: 25px;
       box-shadow: 0 15px 40px #000b;
+      z-index: 2000;
     }
 
     .menu-panel.open {
-      display: block;
+      display: block !important;
     }
 
     .menu-title {
@@ -495,26 +499,23 @@
 
 <body>
 
-  <!-- HEADER -->
   <header>
     <a href="#" class="logo">ARSAM <span>ENGLISH</span></a>
 
+    <!-- ÜÇ ÇİZGİLİ MENÜ -->
     <button
       class="menu-button"
       id="menuButton"
       aria-label="Eğitim menüsünü aç"
       aria-expanded="false">
-      ⋮
+      ☰
     </button>
 
-    <!-- EDUCATION MENU -->
     <div class="menu-panel" id="menuPanel">
 
       <div class="menu-title">Eğitim Menüsü</div>
 
-      <!-- GENERAL ENGLISH -->
       <div class="menu-category">
-
         <button class="category-button" data-target="generalMenu">
           Genel İngilizce
           <span>＋</span>
@@ -528,12 +529,9 @@
           <a href="c1.html">C1 – İleri</a>
           <a href="c2.html">C2 – Uzman</a>
         </div>
-
       </div>
 
-      <!-- EXAMS -->
       <div class="menu-category">
-
         <button class="category-button" data-target="examMenu">
           Sınavlara Hazırlık
           <span>＋</span>
@@ -545,12 +543,9 @@
           <a href="ielts.html">IELTS</a>
           <a href="toefl.html">TOEFL</a>
         </div>
-
       </div>
 
-      <!-- SKILLS -->
       <div class="menu-category">
-
         <button
           class="category-button"
           id="skillsButton"
@@ -561,9 +556,7 @@
 
         <div class="skills-menu" id="skillsMenu">
 
-          <!-- READING -->
           <a class="skill-link" href="reading.html">
-
             <span class="skill-icon">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M24 12 C17 7 9 8 5 10 V36 C12 33 18 34 24 39"/>
@@ -571,14 +564,10 @@
                 <path d="M24 12 V39"/>
               </svg>
             </span>
-
             <span class="skill-name">Reading – Okuma</span>
-
           </a>
 
-          <!-- LISTENING -->
           <a class="skill-link" href="listening.html">
-
             <span class="skill-icon">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M7 25 V21 A17 17 0 0 1 41 21 V25"/>
@@ -586,14 +575,10 @@
                 <path d="M41 25 H36 A4 4 0 0 0 32 29 V35 A4 4 0 0 0 36 39 H37 A4 4 0 0 0 41 35 Z"/>
               </svg>
             </span>
-
             <span class="skill-name">Listening – Dinleme</span>
-
           </a>
 
-          <!-- WRITING -->
           <a class="skill-link" href="writing.html">
-
             <span class="skill-icon">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M29 9 L37 17"/>
@@ -601,14 +586,10 @@
                 <path d="M27 40 H43"/>
               </svg>
             </span>
-
             <span class="skill-name">Writing – Yazma</span>
-
           </a>
 
-          <!-- SPEAKING -->
           <a class="skill-link" href="speaking.html">
-
             <span class="skill-icon">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <rect x="18" y="5" width="12" height="25" rx="6"/>
@@ -617,9 +598,7 @@
                 <path d="M17 43 H31"/>
               </svg>
             </span>
-
             <span class="skill-name">Speaking – Konuşma</span>
-
           </a>
 
         </div>
@@ -630,9 +609,7 @@
 
   <main>
 
-    <!-- HERO -->
     <section class="hero">
-
       <div class="hero-content">
 
         <h1>
@@ -651,14 +628,11 @@
         </a>
 
       </div>
-
     </section>
 
-    <!-- HIDDEN OLD SECTIONS -->
     <section id="features"></section>
     <section id="levels"></section>
 
-    <!-- FOUR STEPS -->
     <section class="content-section" id="steps">
 
       <h2 class="section-title">
@@ -694,7 +668,6 @@
       </div>
     </section>
 
-    <!-- WORD OF THE DAY -->
     <section class="content-section">
 
       <h2 class="section-title">
@@ -714,7 +687,6 @@
       </div>
     </section>
 
-    <!-- MINI QUIZ -->
     <section class="content-section">
 
       <h2 class="section-title">
@@ -747,7 +719,6 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <p>
       © 2026 <span>Arsam English Academy</span>
@@ -762,11 +733,27 @@
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
 
-    menuButton.addEventListener("click", function () {
+    menuButton.addEventListener("click", function (event) {
 
-      const isOpen = menuPanel.classList.toggle("open");
+      event.stopPropagation();
+
+      menuPanel.classList.toggle("open");
+
+      const isOpen = menuPanel.classList.contains("open");
 
       menuButton.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    menuPanel.addEventListener("click", function (event) {
+      event.stopPropagation();
+    });
+
+    document.addEventListener("click", function () {
+
+      menuPanel.classList.remove("open");
+
+      menuButton.setAttribute("aria-expanded", "false");
 
     });
 
@@ -960,8 +947,4 @@
 
             score++;
 
-            quizFeedback.textContent = "Doğru cevap! Tebrikler.";
-
-            quizFeedback.style.color = "#49d17d";
-
-  
+            quizFeedback.textConte
