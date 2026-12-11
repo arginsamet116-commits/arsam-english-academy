@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://arginsamet116-commits.github.io/arsam-english-academy/sitemap.xml
