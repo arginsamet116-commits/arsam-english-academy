@@ -48,6 +48,51 @@ main{margin-top:15px}
 }
 </style>
 </head>
+  
+<script>
+window.openLesson = function(index) {
+  const lesson = lessons[index];
+
+  if (!lesson) {
+    alert("Ders bulunamadı!");
+    return;
+  }
+
+  document.getElementById("library").style.display = "none";
+  document.getElementById("reader").classList.remove("hidden");
+
+  document.getElementById("lessonNumber").textContent =
+    "A2 · " + (index + 1) + " / 20";
+
+  document.getElementById("lessonTitle").textContent = lesson.title;
+  document.getElementById("lessonText").textContent = lesson.text;
+
+  document.getElementById("vocabulary").innerHTML =
+    lesson.words.map(w =>
+      `<tr><td>${w[0]}</td><td>${w[1]}</td></tr>`
+    ).join("");
+
+  document.getElementById("questions").innerHTML =
+    lesson.questions.map((q, i) => `
+      <div class="question">
+        <p><b>${i + 1}. ${q[0]}</b></p>
+        ${q[1].map((option, j) => `
+          <label>
+            <input type="radio" name="question${i}" value="${j}">
+            ${option}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+  document.getElementById("result").textContent = "";
+  window.currentLesson = index;
+  window.scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
+
 <body>
 
 <header>
