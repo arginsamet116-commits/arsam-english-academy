@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 English | Arsam Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial;line-height:1.7}
+header{background:#191919;padding:22px;text-align:center;border-bottom:3px solid #e32636}
+header h2{color:#e32636;margin:0}
+main{max-width:900px;margin:auto;padding:25px}
+h1,h2{color:#e32636}
+.card{background:#222;padding:22px;margin:18px 0;border-radius:12px;border:1px solid #444}
+.example{background:#301217;padding:12px;border-left:4px solid #e32636;margin:10px 0}
+button{background:#e32636;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;margin:5px}
+.back{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h2>ARSAM ENGLISH ACADEMY</h2>
+<p>A2 - ELEMENTARY LEVEL</p>
+</header>
+<main>
+<a class="back" href="index.html">← Ana Sayfa</a>
+<h1>A2 English Course</h1>
+<p>Temel İngilizceni geliştir ve daha rahat iletişim kur!</p>
+
+<div class="card">
+<h2>1. Past Simple</h2>
+<p>Geçmişte tamamlanmış olayları anlatır.</p>
+<div class="example">
+I visited London yesterday. - Dün Londra'yı ziyaret ettim.<br>
+She watched a movie. - O film izledi.<br>
+We went to school. - Okula gittik.
+</div>
+</div>
+
+<div class="card">
+<h2>2. Future: Going To</h2>
+<p>Planlanmış gelecek olayları anlatır.</p>
+<div class="example">
+I am going to study. - Ders çalışacağım.<br>
+She is going to travel. - Seyahat edecek.
+</div>
+</div>
+
+<div class="card">
+<h2>3. Comparatives</h2>
+<p>İki şeyi karşılaştırmak için kullanılır.</p>
+<div class="example">
+Bigger - Daha büyük<br>
+Smaller - Daha küçük<br>
+More expensive - Daha pahalı<br>
+My car is faster than yours. - Arabam seninkinden daha hızlı.
+</div>
+</div>
+
+<div class="card">
+<h2>4. Countable and Uncountable</h2>
+<p>Countable: Sayılabilen isimler.</p>
+<p>Uncountable: Sayılamayan isimler.</p>
+<div class="example">
+Three apples - Üç elma<br>
+Some water - Biraz su<br>
+Much milk - Çok süt
+</div>
+</div>
+
+<div class="card">
+<h2>5. A2 Vocabulary</h2>
+<p>Travel: Seyahat</p>
+<p>Weather: Hava durumu</p>
+<p>Usually: Genellikle</p>
+<p>Yesterday: Dün</p>
+<p>Tomorrow: Yarın</p>
+<p>Expensive: Pahalı</p>
+<p>Cheap: Ucuz</p>
+</div>
+
+<div class="card">
+<h2>A2 Mini Quiz</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="next()">Sonraki Soru →</button>
+</div>
+</main>
+
+<script>
+const qs=[
+{q:"I ___ to London yesterday.",a:["go","went","going"],c:1},
+{q:"She is ___ to travel.",a:["go","going","goes"],c:1},
+{q:"Bigger ne demektir?",a:["Daha büyük","Daha küçük","Daha pahalı"],c:0},
+{q:"Yesterday ne demektir?",a:["Yarın","Bugün","Dün"],c:2},
+{q:"Which is uncountable?",a:["Apple","Water","Book"],c:1}
+];
+let n=0,score=0,done=false;
+function show(){
+document.getElementById("question").textContent=qs[n].q;
+document.getElementById("answers").innerHTML=qs[n].a.map((x,i)=>`<button onclick="answer(${i})">${x}</button>`).join("");
+document.getElementById("result").textContent="";
+done=false;
+}
+function answer(i){
+if(done)return;
+done=true;
+if(i===qs[n].c){score++;document.getElementById("result").textContent="Doğru cevap! 🎉"}
+else{document.getElementById("result").textContent="Doğru cevap: "+qs[n].a[qs[n].c]}
+}
+function next(){
+if(!done){document.getElementById("result").textContent="Önce cevap seç!";return}
+n++;
+if(n===qs.length){
+document.getElementById("question").textContent="Test tamamlandı!";
+document.getElementById("answers").innerHTML="";
+document.getElementById("result").textContent="Puanın: "+score+"/"+qs.length;
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>
