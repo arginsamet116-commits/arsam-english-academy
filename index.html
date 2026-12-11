@@ -2,927 +2,966 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>Arsam English Academy</title>
-
-<style>
-:root{
---black:#101010;
---dark:#191919;
---card:#222222;
---red:#e32636;
---white:#ffffff;
---gray:#aaaaaa;
---border:#383838;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{scroll-behavior:smooth}
-
-body{
-font-family:Arial,sans-serif;
-background:var(--black);
-color:white;
-line-height:1.7;
-}
-
-/* HEADER */
-
-header{
-height:70px;
-background:#151515;
-border-bottom:1px solid var(--border);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 5%;
-position:sticky;
-top:0;
-z-index:1000;
-}
-
-.brand{
-font-size:21px;
-font-weight:900;
-}
-
-.brand span{color:var(--red)}
-
-.menu-area{position:relative}
-
-.dots-btn{
-background:#292929;
-color:white;
-border:1px solid #444;
-border-radius:7px;
-padding:3px 17px;
-font-size:29px;
-cursor:pointer;
-}
-
-/* EDUCATION MENU */
-
-.education-menu{
-display:none;
-position:absolute;
-top:52px;
-right:0;
-width:min(440px,90vw);
-background:#191919;
-color:white;
-padding:20px;
-border:1px solid #444;
-border-radius:9px;
-box-shadow:0 12px 35px #0009;
-}
-
-.education-menu.show{display:block}
-
-.education-menu h3{
-margin-bottom:13px;
-font-size:17px;
-}
-
-.menu-category{
-background:#222;
-border:1px solid #444;
-border-radius:8px;
-margin:10px 0;
-overflow:hidden;
-}
-
-.category-btn{
-width:100%;
-padding:15px;
-border:0;
-background:#222;
-color:white;
-display:flex;
-align-items:center;
-justify-content:space-between;
-text-align:left;
-cursor:pointer;
-font-size:15px;
-}
-
-.category-btn:hover{background:#303030}
-
-.category-btn small{
-display:block;
-color:#aaa;
-font-size:11px;
-}
-
-.category-btn b{
-color:var(--red);
-font-size:23px;
-}
-
-.submenu{
-display:none;
-background:#191919;
-padding:8px 14px;
-}
-
-.submenu.open{display:block}
-
-.submenu a{
-display:block;
-padding:10px;
-color:white;
-text-decoration:none;
-border-bottom:1px solid #383838;
-font-size:13px;
-}
-
-.submenu a:hover{
-color:var(--red);
-background:#292929;
-}
-
-/* HERO */
-
-.hero{
-min-height:390px;
-padding:85px 8%;
-background:linear-gradient(120deg,#101010,#350d14);
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-}
-
-.hero-content{max-width:800px}
-
-.eyebrow{
-color:#ff6571;
-letter-spacing:3px;
-font-size:12px;
-font-weight:bold;
-}
-
-.hero h1{
-font-size:clamp(36px,7vw,65px);
-line-height:1.15;
-margin:20px 0;
-}
-
-.hero h1 span{color:var(--red)}
-
-.hero p{
-color:#ccc;
-max-width:650px;
-margin:auto;
-}
-
-.btn{
-display:inline-block;
-background:var(--red);
-color:white;
-padding:13px 22px;
-border:0;
-border-radius:6px;
-text-decoration:none;
-font-weight:bold;
-cursor:pointer;
-margin-top:22px;
-}
-
-.btn:hover{background:#b91525}
-
-/* SECTIONS */
-
-section{padding:65px 7%}
-
-.section-title{
-text-align:center;
-margin-bottom:35px;
-}
-
-.section-title h2{font-size:30px}
-
-.section-title h2 span{color:var(--red)}
-
-.section-title p{
-color:var(--gray);
-font-size:14px;
-}
-
-/* HIDDEN HOMEPAGE SECTIONS */
-
-#features,
-#levels{
-display:none !important;
-}
-
-/* CARDS */
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:16px;
-max-width:1100px;
-margin:auto;
-}
-
-.card{
-background:#222;
-border:1px solid #383838;
-border-radius:10px;
-padding:22px;
-transition:.25s;
-}
-
-.card:hover{
-transform:translateY(-4px);
-border-color:var(--red);
-}
-
-.card h3{
-color:var(--red);
-margin-bottom:7px;
-}
-
-.card p{
-font-size:13px;
-color:#aaa;
-margin-bottom:12px;
-}
-
-.card a{
-color:white;
-text-decoration:none;
-font-size:13px;
-font-weight:bold;
-}
-
-.icon{
-width:42px;
-height:42px;
-border-radius:8px;
-background:#35141a;
-color:#ff6875;
-display:grid;
-place-items:center;
-font-size:19px;
-margin-bottom:14px;
-}
-
-/* LEARNING STEPS */
-
-.steps{background:#191919}
-
-.steps-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:15px;
-max-width:1050px;
-margin:auto;
-text-align:center;
-}
-
-.step-number{
-font-size:30px;
-color:var(--red);
-font-weight:bold;
-}
-
-.step h3{margin:10px 0}
-
-.step p{
-font-size:13px;
-color:#aaa;
-}
-
-/* VOCABULARY */
-
-.vocab-box,.quiz-box{
-max-width:650px;
-margin:auto;
-background:#1d1d1d;
-border:1px solid #444;
-border-radius:12px;
-padding:28px;
-text-align:center;
-}
-
-.vocab-box h3{
-font-size:34px;
-color:var(--red);
-}
-
-.vocab-box p{margin:7px}
-
-/* QUIZ */
-
-.quiz-box{text-align:left}
-
-.quiz-box h3{margin-bottom:15px}
-
-.quiz-option{
-display:block;
-width:100%;
-padding:13px;
-margin:9px 0;
-border:1px solid #555;
-border-radius:7px;
-background:#303030;
-color:white;
-text-align:left;
-cursor:pointer;
-}
-
-.quiz-option:hover{border-color:var(--red)}
-
-.quiz-option:disabled{
-opacity:.8;
-cursor:default;
-}
-
-#result{
-margin-top:15px;
-color:#ff6571;
-font-weight:bold;
-}
-
-.score{
-color:var(--red);
-font-weight:bold;
-}
-
-/* FOOTER */
-
-footer{
-background:#080808;
-padding:35px 15px;
-text-align:center;
-color:#888;
-border-top:1px solid #333;
-}
-
-footer .brand{margin-bottom:10px}
-
-/* MOBILE */
-
-@media(max-width:700px){
-
-header{padding:0 16px}
-
-.grid{grid-template-columns:repeat(2,1fr)}
-
-.steps-grid{grid-template-columns:repeat(2,1fr)}
-
-.hero{padding:75px 20px}
-
-section{padding:50px 18px}
-
-}
-
-@media(max-width:420px){
-
-.grid{grid-template-columns:1fr}
-
-.brand{font-size:18px}
-
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>Arsam English Academy</title>
+
+  <style>
+    :root {
+      --background: #101010;
+      --panel: #191919;
+      --panel-hover: #252525;
+      --red: #e32636;
+      --red-hover: #bd1728;
+      --white: #ffffff;
+      --gray: #c5c5c5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      min-height: 85px;
+      padding: 15px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #080808;
+      border-bottom: 1px solid #292929;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .menu-button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+
+    /* DROPDOWN MENU */
+
+    .menu-panel {
+      display: none;
+      position: absolute;
+      top: 85px;
+      right: 5%;
+      width: min(550px, 90vw);
+      max-height: 80vh;
+      overflow-y: auto;
+      background: #191919;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 15px 40px #000b;
+    }
+
+    .menu-panel.open {
+      display: block;
+    }
+
+    .menu-title {
+      color: var(--red);
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .menu-category {
+      margin-bottom: 12px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 12px;
+    }
+
+    .category-button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: white;
+      text-align: left;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 10px 5px;
+      cursor: pointer;
+    }
+
+    .category-button:hover {
+      color: var(--red);
+    }
+
+    .category-content {
+      display: none;
+      padding: 10px 5px;
+    }
+
+    .category-content.show {
+      display: block;
+    }
+
+    .category-content a {
+      display: block;
+      padding: 9px 12px;
+      color: var(--gray);
+      border-radius: 7px;
+    }
+
+    .category-content a:hover {
+      background: #292929;
+      color: var(--red);
+    }
+
+    /* SKILLS MENU */
+
+    .skills-menu {
+      display: none;
+      padding: 12px 0;
+    }
+
+    .skills-menu.show {
+      display: block;
+    }
+
+    .skill-link {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 180px;
+      padding: 15px 12px;
+      border-radius: 14px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .skill-link:hover {
+      background: #252525;
+      transform: translateX(4px);
+    }
+
+    .skill-icon {
+      width: 160px;
+      height: 160px;
+      min-width: 160px;
+      border-radius: 30px;
+      background: var(--red);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .skill-icon svg {
+      width: 65px;
+      height: 65px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .skill-name {
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      padding: 100px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 40%, #4b1118 0, transparent 35%),
+        #101010;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--gray);
+      font-size: 19px;
+      margin-bottom: 30px;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .main-button:hover {
+      background: var(--red-hover);
+      transform: translateY(-2px);
+    }
+
+    /* GENERAL SECTIONS */
+
+    .content-section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 40px;
+    }
+
+    .section-title span {
+      color: var(--red);
+    }
+
+    /* HIDE OLD SECTIONS */
+
+    #features,
+    #levels {
+      display: none !important;
+    }
+
+    /* FOUR STEPS */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--panel);
+      border: 1px solid #303030;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--red);
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .step-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* WORD OF THE DAY */
+
+    .word-card {
+      max-width: 650px;
+      margin: auto;
+      padding: 35px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid #333;
+      border-radius: 15px;
+    }
+
+    .word-card h3 {
+      color: var(--red);
+      font-size: 35px;
+      margin-bottom: 8px;
+    }
+
+    .word-card p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    /* QUIZ */
+
+    .quiz-card {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid #333;
+      border-radius: 15px;
+    }
+
+    .quiz-progress {
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .quiz-question {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin: 10px 0;
+      color: white;
+      background: #292929;
+      border: 1px solid #444;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--red);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    #quizFeedback {
+      margin-top: 15px;
+      color: var(--gray);
+      min-height: 28px;
+    }
+
+    #quizNext {
+      margin-top: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      background: #080808;
+      border-top: 1px solid #292929;
+      color: #aaa;
+    }
+
+    footer span {
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skill-link {
+        min-height: 115px;
+        gap: 18px;
+      }
+
+      .skill-icon {
+        width: 95px;
+        height: 95px;
+        min-width: 95px;
+        border-radius: 20px;
+      }
+
+      .skill-icon svg {
+        width: 43px;
+        height: 43px;
+      }
+
+      .skill-name {
+        font-size: 21px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      header {
+        padding: 12px 5%;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding: 70px 7%;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .content-section {
+        padding: 55px 6%;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-link {
+        min-height: 100px;
+        gap: 15px;
+      }
+
+      .skill-icon {
+        width: 82px;
+        height: 82px;
+        min-width: 82px;
+        border-radius: 17px;
+      }
+
+      .skill-icon svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .skill-name {
+        font-size: 18px;
+      }
+
+      .quiz-card,
+      .word-card {
+        padding: 22px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">ARSAM <span>ENGLISH</span></a>
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      aria-label="Eğitim menüsünü aç"
+      aria-expanded="false">
+      ⋮
+    </button>
+
+    <!-- EDUCATION MENU -->
+    <div class="menu-panel" id="menuPanel">
+
+      <div class="menu-title">Eğitim Menüsü</div>
+
+      <!-- GENERAL ENGLISH -->
+      <div class="menu-category">
+
+        <button class="category-button" data-target="generalMenu">
+          Genel İngilizce
+          <span>＋</span>
+        </button>
+
+        <div class="category-content" id="generalMenu">
+          <a href="a1.html">A1 – Başlangıç</a>
+          <a href="a2.html">A2 – Temel</a>
+          <a href="b1.html">B1 – Orta</a>
+          <a href="b2.html">B2 – Orta Üstü</a>
+          <a href="c1.html">C1 – İleri</a>
+          <a href="c2.html">C2 – Uzman</a>
+        </div>
+
+      </div>
 
-<div class="brand">
-ARSAM <span>ENGLISH</span>
-</div>
+      <!-- EXAMS -->
+      <div class="menu-category">
 
-<div class="menu-area">
+        <button class="category-button" data-target="examMenu">
+          Sınavlara Hazırlık
+          <span>＋</span>
+        </button>
 
-<button class="dots-btn"
-onclick="toggleMenu()"
-aria-label="Eğitim menüsü">⋮</button>
+        <div class="category-content" id="examMenu">
+          <a href="yds.html">YDS</a>
+          <a href="yokdil.html">YÖKDİL</a>
+          <a href="ielts.html">IELTS</a>
+          <a href="toefl.html">TOEFL</a>
+        </div>
+
+      </div>
 
-<div class="education-menu" id="educationMenu">
+      <!-- SKILLS -->
+      <div class="menu-category">
 
-<h3>Eğitim Menüsü</h3>
+        <button
+          class="category-button"
+          id="skillsButton"
+          aria-expanded="false">
+          Beceriler
+          <span>＋</span>
+        </button>
 
-<div class="menu-category">
+        <div class="skills-menu" id="skillsMenu">
 
-<button class="category-btn"
-onclick="toggleCategory('general')">
+          <!-- READING -->
+          <a class="skill-link" href="reading.html">
 
-<span>
-Genel İngilizce
-<small>A1 – C2 seviyelerinde İngilizce eğitimi</small>
-</span>
+            <span class="skill-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 12 C17 7 9 8 5 10 V36 C12 33 18 34 24 39"/>
+                <path d="M24 12 C31 7 39 8 43 10 V36 C36 33 30 34 24 39"/>
+                <path d="M24 12 V39"/>
+              </svg>
+            </span>
 
-<b id="generalPlus">+</b>
+            <span class="skill-name">Reading – Okuma</span>
 
-</button>
+          </a>
 
-<div class="submenu" id="general">
+          <!-- LISTENING -->
+          <a class="skill-link" href="listening.html">
 
-<a href="a1.html">A1 – Beginner</a>
-<a href="a2.html">A2 – Elementary</a>
-<a href="b1.html">B1 – Intermediate</a>
-<a href="b2.html">B2 – Upper Intermediate</a>
-<a href="c1.html">C1 – Advanced</a>
-<a href="c2.html">C2 – Proficiency</a>
+            <span class="skill-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 25 V21 A17 17 0 0 1 41 21 V25"/>
+                <path d="M7 25 H12 A4 4 0 0 1 16 29 V35 A4 4 0 0 1 12 39 H11 A4 4 0 0 1 7 35 Z"/>
+                <path d="M41 25 H36 A4 4 0 0 0 32 29 V35 A4 4 0 0 0 36 39 H37 A4 4 0 0 0 41 35 Z"/>
+              </svg>
+            </span>
 
-</div>
-</div>
+            <span class="skill-name">Listening – Dinleme</span>
+
+          </a>
+
+          <!-- WRITING -->
+          <a class="skill-link" href="writing.html">
+
+            <span class="skill-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M29 9 L37 17"/>
+                <path d="M8 40 L17 38 L39 16 A5 5 0 0 0 32 9 L10 31 Z"/>
+                <path d="M27 40 H43"/>
+              </svg>
+            </span>
 
-<div class="menu-category">
+            <span class="skill-name">Writing – Yazma</span>
 
-<button class="category-btn"
-onclick="toggleCategory('exams')">
+          </a>
 
-<span>
-Sınavlara Hazırlık
-<small>Akademik İngilizce ve sınav programları</small>
-</span>
+          <!-- SPEAKING -->
+          <a class="skill-link" href="speaking.html">
 
-<b id="examsPlus">+</b>
+            <span class="skill-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="18" y="5" width="12" height="25" rx="6"/>
+                <path d="M11 23 A13 13 0 0 0 37 23"/>
+                <path d="M24 36 V43"/>
+                <path d="M17 43 H31"/>
+              </svg>
+            </span>
 
-</button>
+            <span class="skill-name">Speaking – Konuşma</span>
 
-<div class="submenu" id="exams">
+          </a>
 
-<a href="yds.html">YDS</a>
-<a href="yokdil.html">YÖKDİL</a>
-<a href="ielts.html">IELTS</a>
-<a href="toefl.html">TOEFL</a>
+        </div>
+      </div>
 
-</div>
-</div>
+    </div>
+  </header>
 
-</div>
-</div>
-</header>
+  <main>
 
-<main>
+    <!-- HERO -->
+    <section class="hero">
 
-<!-- HERO -->
+      <div class="hero-content">
 
-<div class="hero" id="home">
+        <h1>
+          İngilizce Öğrenmenin Yeni Adresi
+          <span>Arsam English</span>
+        </h1>
 
-<div class="hero-content">
+        <p>
+          İngilizce öğrenme yolculuğuna bizimle başla.
+          Seviyeni geliştir, kelime hazineni genişlet ve
+          dört temel beceride kendini ilerlet.
+        </p>
 
-<div class="eyebrow">
-WELCOME TO ARSAM ENGLISH ACADEMY
-</div>
+        <a href="#steps" class="main-button">
+          Öğrenmeye Başla
+        </a>
 
-<h1>
-MASTER YOUR <span>ENGLISH.</span>
-</h1>
+      </div>
 
-<p>
-İngilizceyi sıfırdan ileri seviyeye kadar
-sistemli, uygulamalı ve etkili bir şekilde öğren.
-Yeni dil yolculuğuna bugün başla.
-</p>
+    </section>
 
-<a href="#vocabulary" class="btn">
-Kelime Öğrenmeye Başla →
-</a>
+    <!-- HIDDEN OLD SECTIONS -->
+    <section id="features"></section>
+    <section id="levels"></section>
 
-</div>
-</div>
+    <!-- FOUR STEPS -->
+    <section class="content-section" id="steps">
 
-<!-- HIDDEN FEATURES SECTION -->
+      <h2 class="section-title">
+        Öğrenmede <span>Dört Adım</span>
+      </h2>
 
-<section class="features" id="features">
+      <div class="steps">
 
-<div class="section-title">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Seviyeni Belirle</h3>
+          <p>Kendine uygun İngilizce seviyesini seç.</p>
+        </div>
 
-<div class="eyebrow">ARSAM EĞİTİM SİSTEMİ</div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Kelime Öğren</h3>
+          <p>Her gün yeni İngilizce kelimeler keşfet.</p>
+        </div>
 
-<h2>İngilizcenin Her Alanında <span>Geliş</span></h2>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Pratik Yap</h3>
+          <p>Okuma, dinleme, yazma ve konuşma becerilerini geliştir.</p>
+        </div>
 
-<p>İngilizcenin bütün becerilerini tek platformda geliştir.</p>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Kendini Test Et</h3>
+          <p>Öğrendiklerini mini testlerle kontrol et.</p>
+        </div>
 
-</div>
+      </div>
+    </section>
 
-<div class="grid">
+    <!-- WORD OF THE DAY -->
+    <section class="content-section">
 
-<div class="card">
-<div class="icon">A</div>
-<h3>Dil Bilgisi</h3>
-<p>İngilizce gramer konularını öğren.</p>
-</div>
+      <h2 class="section-title">
+        Günün <span>Kelimesi</span>
+      </h2>
 
-<div class="card">
-<div class="icon">W</div>
-<h3>Kelime Bilgisi</h3>
-<p>Kelime dağarcığını geliştir.</p>
-</div>
+      <div class="word-card">
 
-<div class="card">
-<div class="icon">R</div>
-<h3>Okuma</h3>
-<p>Okuduğunu anlama becerini artır.</p>
-</div>
+        <h3 id="word">Improve</h3>
 
-<div class="card">
-<div class="icon">L</div>
-<h3>Dinleme</h3>
-<p>İngilizce konuşmaları anlamayı öğren.</p>
-</div>
+        <p id="meaning">Geliştirmek, iyileştirmek</p>
 
-<div class="card">
-<div class="icon">W</div>
-<h3>Yazma</h3>
-<p>İngilizce yazma becerini geliştir.</p>
-</div>
+        <button class="main-button" id="nextWord">
+          Yeni Kelime
+        </button>
 
-<div class="card">
-<div class="icon">S</div>
-<h3>Konuşma</h3>
-<p>İngilizce konuşma pratiği yap.</p>
-</div>
+      </div>
+    </section>
 
-</div>
-</section>
+    <!-- MINI QUIZ -->
+    <section class="content-section">
 
-<!-- HIDDEN LEVEL SECTION -->
+      <h2 class="section-title">
+        İngilizce <span>Mini Test</span>
+      </h2>
 
-<section class="level-section" id="levels">
+      <div class="quiz-card">
 
-<div class="section-title">
+        <div class="quiz-progress" id="quizProgress">
+          Soru 1 / 10
+        </div>
 
-<h2>İngilizce <span>Seviyeleri</span></h2>
+        <div class="quiz-question" id="quizQuestion">
+          What is the meaning of "Beautiful"?
+        </div>
 
-<p>A1'den C2'ye kadar öğrenme yolculuğu.</p>
+        <div id="quizOptions"></div>
 
-</div>
+        <p id="quizFeedback" aria-live="polite"></p>
 
-<div class="grid">
+        <button
+          class="main-button"
+          id="quizNext"
+          style="display:none">
+          Sonraki Soru
+        </button>
 
-<div class="card">
-<h3>A1</h3>
-<h4>Beginner</h4>
-<a href="a1.html">Derslere Git →</a>
-</div>
+      </div>
+    </section>
 
-<div class="card">
-<h3>A2</h3>
-<h4>Elementary</h4>
-<a href="a2.html">Derslere Git →</a>
-</div>
+  </main>
 
-<div class="card">
-<h3>B1</h3>
-<h4>Intermediate</h4>
-<a href="b1.html">Derslere Git →</a>
-</div>
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 <span>Arsam English Academy</span>
+      | Tüm hakları saklıdır.
+    </p>
+  </footer>
 
-<div class="card">
-<h3>B2</h3>
-<h4>Upper Intermediate</h4>
-<a href="b2.html">Derslere Git →</a>
-</div>
+  <script>
 
-<div class="card">
-<h3>C1</h3>
-<h4>Advanced</h4>
-<a href="c1.html">Derslere Git →</a>
-</div>
+    /* MENU OPEN AND CLOSE */
 
-<div class="card">
-<h3>C2</h3>
-<h4>Proficiency</h4>
-<a href="c2.html">Derslere Git →</a>
-</div>
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
 
-</div>
-</section>
+    menuButton.addEventListener("click", function () {
 
-<!-- LEARNING STEPS -->
+      const isOpen = menuPanel.classList.toggle("open");
 
-<section class="steps">
+      menuButton.setAttribute("aria-expanded", isOpen);
 
-<div class="section-title">
+    });
 
-<div class="eyebrow">ÖĞRENME YAKLAŞIMIMIZ</div>
+    /* GENERAL ENGLISH AND EXAM MENUS */
 
-<h2>Öğrenmede Dört <span>Adım</span></h2>
+    document.querySelectorAll(".category-button[data-target]")
+      .forEach(button => {
 
-<p>Öğren, uygula, kullan ve tekrar et.</p>
+        button.addEventListener("click", function () {
 
-</div>
+          const target = document.getElementById(
+            this.dataset.target
+          );
 
-<div class="steps-grid">
+          target.classList.toggle("show");
 
-<div class="step">
-<div class="step-number">01</div>
-<h3>Girdi</h3>
-<p>Yeni bilgilerle tanış.</p>
-</div>
+        });
 
-<div class="step">
-<div class="step-number">02</div>
-<h3>Uygulama</h3>
-<p>Alıştırmalarla pekiştir.</p>
-</div>
+      });
 
-<div class="step">
-<div class="step-number">03</div>
-<h3>Üretim</h3>
-<p>İngilizceyi aktif kullan.</p>
-</div>
+    /* SKILLS MENU */
+
+    const skillsButton = document.getElementById("skillsButton");
+    const skillsMenu = document.getElementById("skillsMenu");
+
+    skillsButton.addEventListener("click", function () {
+
+      const isOpen = skillsMenu.classList.toggle("show");
+
+      skillsButton.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    /* WORD OF THE DAY */
+
+    const words = [
+      {
+        word: "Improve",
+        meaning: "Geliştirmek, iyileştirmek"
+      },
+      {
+        word: "Knowledge",
+        meaning: "Bilgi"
+      },
+      {
+        word: "Achieve",
+        meaning: "Başarmak"
+      },
+      {
+        word: "Opportunity",
+        meaning: "Fırsat"
+      },
+      {
+        word: "Confident",
+        meaning: "Kendinden emin"
+      },
+      {
+        word: "Environment",
+        meaning: "Çevre"
+      },
+      {
+        word: "Develop",
+        meaning: "Geliştirmek"
+      },
+      {
+        word: "Challenge",
+        meaning: "Zorluk, meydan okuma"
+      }
+    ];
+
+    let wordIndex = 0;
+
+    document.getElementById("nextWord")
+      .addEventListener("click", function () {
+
+        wordIndex = (wordIndex + 1) % words.length;
+
+        document.getElementById("word").textContent =
+          words[wordIndex].word;
+
+        document.getElementById("meaning").textContent =
+          words[wordIndex].meaning;
+
+      });
+
+    /* QUIZ QUESTIONS */
+
+    const questions = [
+      {
+        q: 'What is the meaning of "Beautiful"?',
+        options: ["Güzel", "Çirkin", "Büyük", "Küçük"],
+        answer: 0
+      },
+      {
+        q: 'What is the meaning of "Apple"?',
+        options: ["Armut", "Elma", "Portakal", "Muz"],
+        answer: 1
+      },
+      {
+        q: "Choose the correct sentence.",
+        options: [
+          "She are happy.",
+          "She am happy.",
+          "She is happy.",
+          "She be happy."
+        ],
+        answer: 2
+      },
+      {
+        q: 'What is the past form of "Go"?',
+        options: ["Goed", "Going", "Gone", "Went"],
+        answer: 3
+      },
+      {
+        q: 'What is the opposite of "Big"?',
+        options: ["Small", "Tall", "Long", "High"],
+        answer: 0
+      },
+      {
+        q: 'What is the meaning of "Book"?',
+        options: ["Kalem", "Kitap", "Defter", "Masa"],
+        answer: 1
+      },
+      {
+        q: "Choose the correct word: I ___ a student.",
+        options: ["are", "is", "am", "be"],
+        answer: 2
+      },
+      {
+        q: 'What is the plural of "Child"?',
+        options: ["Childs", "Childes", "Childrens", "Children"],
+        answer: 3
+      },
+      {
+        q: 'What is the meaning of "Quickly"?',
+        options: ["Hızlıca", "Yavaşça", "Sessizce", "Dikkatlice"],
+        answer: 0
+      },
+      {
+        q: "Which one is a color?",
+        options: ["Table", "Blue", "Run", "House"],
+        answer: 1
+      }
+    ];
 
-<div class="step">
-<div class="step-number">04</div>
-<h3>Tekrar</h3>
-<p>Bilgilerini kalıcı hale getir.</p>
-</div>
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+    let quizFinished = false;
 
-</div>
-</section>
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizNext = document.getElementById("quizNext");
 
-<!-- VOCABULARY -->
+    /* SHOW QUESTION */
 
-<section id="vocabulary">
+    function showQuestion() {
 
-<div class="section-title">
+      answered = false;
+      quizFinished = false;
 
-<h2>Günün <span>Kelimesi</span></h2>
+      const current = questions[questionIndex];
 
-<p>Her gün yeni İngilizce kelimeler öğren.</p>
+      quizProgress.textContent =
+        "Soru " + (questionIndex + 1) + " / " + questions.length;
 
-</div>
+      quizQuestion.textContent = current.q;
 
-<div class="vocab-box">
+      quizOptions.innerHTML = "";
 
-<h3 id="word">Improve</h3>
+      quizFeedback.textContent = "";
 
-<p id="meaning">Geliştirmek</p>
+      quizNext.style.display = "none";
 
-<p id="example">
-I want to improve my English.
-</p>
+      current.options.forEach((option, index) => {
 
-<button class="btn" onclick="nextWord()">
-Yeni Kelime →
-</button>
+        const button = document.createElement("button");
 
-</div>
-</section>
+        button.className = "quiz-option";
+        button.textContent = option;
 
-<!-- QUIZ -->
+        button.addEventListener("click", function () {
 
-<section id="quiz">
+          if (answered) return;
 
-<div class="section-title">
+          answered = true;
 
-<h2>İngilizce <span>Mini Test</span></h2>
+          if (index === current.answer) {
 
-<p>Bilgini ölç ve puanını öğren.</p>
+            score++;
 
-</div>
+            quizFeedback.textContent = "Doğru cevap! Tebrikler.";
 
-<div class="quiz-box">
+            quizFeedback.style.color = "#49d17d";
 
-<div class="score" id="progress">
-Soru 1 / 10
-</div>
-
-<h3 id="question"></h3>
-
-<div id="answers"></div>
-
-<p id="result"></p>
-
-<button class="btn" onclick="nextQuestion()">
-Sonraki Soru →
-</button>
-
-</div>
-</section>
-
-</main>
-
-<footer>
-
-<div class="brand">
-ARSAM <span>ENGLISH</span>
-</div>
-
-<p>İngilizce öğrenmenin yeni yolu.</p>
-
-<p>© 2026 Arsam English Academy</p>
-
-<p>Learn Today. Lead Tomorrow.</p>
-
-</footer>
-
-<script>
-
-/* MENU */
-
-function toggleMenu(){
-
-document.getElementById("educationMenu")
-.classList.toggle("show");
-
-}
-
-function toggleCategory(id){
-
-const menu=document.getElementById(id);
-
-const plus=document.getElementById(
-id==="general"?"generalPlus":"examsPlus"
-);
-
-menu.classList.toggle("open");
-
-plus.textContent=
-menu.classList.contains("open")?"−":"+";
-
-}
-
-document.addEventListener("click",function(e){
-
-const area=document.querySelector(".menu-area");
-
-if(!area.contains(e.target)){
-
-document.getElementById("educationMenu")
-.classList.remove("show");
-
-}
-
-});
-
-/* VOCABULARY */
-
-const words=[
-
-["Improve","Geliştirmek","I want to improve my English."],
-
-["Achieve","Başarmak","You can achieve your goals."],
-
-["Knowledge","Bilgi","Knowledge is power."],
-
-["Beautiful","Güzel","This is a beautiful day."],
-
-["Believe","İnanmak","Believe in yourself."],
-
-["Success","Başarı","Success takes time."],
-
-["Journey","Yolculuk","Learning is a journey."],
-
-["Confident","Kendine güvenen","Be confident when you speak."],
-
-["Opportunity","Fırsat","This is a great opportunity."],
-
-["Develop","Geliştirmek","I want to develop my skills."]
-
-];
-
-let wordIndex=0;
-
-function nextWord(){
-
-wordIndex=(wordIndex+1)%words.length;
-
-document.getElementById("word").textContent=
-words[wordIndex][0];
-
-document.getElementById("meaning").textContent=
-words[wordIndex][1];
-
-document.getElementById("example").textContent=
-words[wordIndex][2];
-
-}
-
-/* QUIZ */
-
-const questions=[
-
-{q:'What is the meaning of "Apple"?',a:["Araba","Elma","Kitap"],c:1},
-
-{q:'What is the meaning of "Book"?',a:["Kitap","Masa","Kalem"],c:0},
-
-{q:'What is the meaning of "Water"?',a:["Ekmek","Su","Ev"],c:1},
-
-{q:'What is the meaning of "Beautiful"?',a:["Güzel","Hızlı","Soğuk"],c:0},
-
-{q:'What is the meaning of "Learn"?',a:["Koşmak","Öğrenmek","Uyumak"],c:1},
-
-{q:'What is the meaning of "Success"?',a:["Başarı","Yolculuk","Bilgi"],c:0},
-
-{q:'What is the meaning of "Friend"?',a:["Öğretmen","Arkadaş","Doktor"],c:1},
-
-{q:'What is the meaning of "Journey"?',a:["Yolculuk","Başlangıç","Sonuç"],c:0},
-
-{q:'What is the meaning of "Improve"?',a:["Unutmak","Geliştirmek","Beklemek"],c:1},
-
-{q:'What is the meaning of "Knowledge"?',a:["Bilgi","Zaman","Şehir"],c:0}
-
-];
-
-let qi=0;
-let score=0;
-let answered=false;
-
-function showQuestion(){
-
-const q=questions[qi];
-
-document.getElementById("progress").textContent=
-"Soru "+(qi+1)+" / "+questions.length;
-
-document.getElementById("question").textContent=q.q;
-
-document.getElementById("answers").innerHTML=
-q.a.map((x,i)=>
-`<button class="quiz-option" onclick="answer(${i})">${x}</button>`
-).join("");
-
-document.getElementById("result").textContent="";
-
-answered=false;
-
-}
-
-function answer(i){
-
-if(answered)return;
-
-answered=true;
-
-if(i===questions[qi].c){
-
-score++;
-
-document.getElementById("result").textContent=
-"Doğru cevap! Tebrikler!";
-
-}else{
-
-document.getElementById("result").textContent=
-"Yanlış cevap. Doğrusu: "+
-questions[qi].a[questions[qi].c];
-
-}
-
-document.querySelectorAll(".quiz-option").forEach(btn=>{
-btn.disabled=true;
-});
-
-}
-
-function nextQuestion(){
-
-if(!answered){
-
-document.getElementById("result").textContent=
-"Önce bir cevap seç!";
-
-return;
-
-}
-
-qi++;
-
-if(qi>=questions.length){
-
-document.getElementById("progress").textContent=
-"Test tamamlandı";
-
-document.getElementById("question").textContent=
-"Tebrikler!";
-
-document.getElementById("answers").innerHTML="";
-
-document.getElementById("result").textContent=
-"Sonucun: "+score+" / "+questions.length;
-
-qi=0;
-score=0;
-answered=false;
-
-return;
-
-}
-
-showQuestion();
-
-}
-
-showQuestion();
-
-</script>
-
-</body>
-</html>
+  
