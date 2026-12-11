@@ -27,6 +27,49 @@ footer{text-align:center;color:#777;padding:30px}.hint{color:#aaa;font-size:14px
 <body>
 <header><div class="logo">ARSAM <span>ENGLISH</span></div><a href="index.html">Ana Sayfa</a></header>
 <main>
+ 
+<div class="level-navigation">
+  <a href="reading.html" class="level-btn">A1</a>
+  <a href="reading-a2.html" class="level-btn active">A2</a>
+  <a href="reading-b1.html" class="level-btn">B1</a>
+  <a href="reading-b2.html" class="level-btn">B2</a>
+  <a href="reading-c1.html" class="level-btn">C1</a>
+  <a href="reading-c2.html" class="level-btn">C2</a>
+</div>
+
+<style>
+.level-navigation {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:12px 0 20px;
+  scrollbar-width:none;
+}
+.level-navigation::-webkit-scrollbar {
+  display:none;
+}
+.level-btn {
+  flex:1;
+  min-width:48px;
+  text-align:center;
+  padding:13px 8px;
+  background:#202020;
+  border:1px solid #383838;
+  border-radius:8px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+}
+.level-btn.active {
+  background:#e50914;
+  border-color:#e50914;
+}
+.level-btn:hover {
+  border-color:#e50914;
+}
+</style>
+
 <section id="library">
 <div class="intro"><div class="tag">A2 · ELEMENTARY</div><h1>A2 Okuma Bölümü</h1>
 <p>İngilizce okuma becerini 20 farklı metinle geliştir. Her derste İngilizce bir makale, Türkçe kelime listesi ve okuduğunu anlama testi bulunur.</p>
