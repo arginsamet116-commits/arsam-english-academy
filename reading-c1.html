@@ -14,16 +14,15 @@ header{background:#191919;border-bottom:3px solid #e50914;padding:18px 5%;displa
 header a{color:#ff555d;text-decoration:none}
 main{max-width:1100px;margin:25px auto;padding:0 16px}
 .levels{display:flex;gap:8px;overflow-x:auto;padding:10px 0 20px}
-.levels a{flex:1;min-width:48px;text-align:center;padding:12px 5px;background:#202020;border:1px solid #383838;border-radius:8px;color:white;text-decoration:none;font-size:14px}
-.levels a.active{background:#e50914;border-color:#e50914}
+.levels a{flex:1;min-width:48px;text-align:center;padding:12px 5px;background:#202020;border:1px solid #383838;border-radius:8px;color:white;text-decoration:none}
+.levels .active{background:#e50914}
 .tag{color:#ff555d;font-size:12px;font-weight:bold;letter-spacing:2px}
 .intro{margin-bottom:25px}
 .intro p{color:#aaa}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .lesson{background:#1b1b1b;border:1px solid #333;border-radius:12px;overflow:hidden}
 .lesson summary{cursor:pointer;list-style:none;padding:17px;min-height:115px}
 .lesson summary::-webkit-details-marker{display:none}
-.lesson summary:hover{background:#252525}
 .lesson summary small{display:block;color:#ff555d;font-size:11px;font-weight:bold}
 .lesson summary h3{font-size:16px;margin:8px 0}
 .lesson summary p{font-size:13px;color:#999;margin:5px 0}
@@ -41,8 +40,7 @@ th{color:#ff555d}
 .question label{display:block;margin:8px 0;color:#ddd;cursor:pointer}
 input{accent-color:#e50914;margin-right:8px}
 button{background:#e50914;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-weight:bold;margin-top:12px}
-button:hover{background:#bd0009}
-.result{font-weight:bold;margin-top:15px;color:#ff555d}
+.result{font-weight:bold;color:#ff555d;margin-top:15px}
 footer{text-align:center;color:#777;padding:30px}
 @media(max-width:600px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -58,7 +56,6 @@ footer{text-align:center;color:#777;padding:30px}
 <div class="logo">ARSAM <span>ENGLISH</span></div>
 <a href="index.html">Ana Sayfa</a>
 </header>
-
 <main>
 <nav class="levels">
 <a href="reading.html">A1</a>
@@ -72,128 +69,97 @@ footer{text-align:center;color:#777;padding:30px}
 <div class="intro">
 <div class="tag">C1 · ADVANCED</div>
 <h1>C1 Okuma Bölümü</h1>
-<p>İleri düzey İngilizce okuma becerilerini geliştir. Akademik ve eleştirel metinleri incele, gelişmiş kelime yapılarını öğren ve çıkarım gerektiren soruları çöz.</p>
-<p><b>20 Okuma Dersi · Akademik Kelimeler · İnteraktif Test</b></p>
+<p>İleri düzey İngilizce okuma becerilerini geliştir. Akademik metinleri oku, gelişmiş kelimeleri öğren ve eleştirel düşünme sorularını çöz.</p>
+<p><b>20 Makale · Kelime Listesi · Okuduğunu Anlama Testi</b></p>
 </div>
 
-<div class="grid" id="lessonGrid"></div>
-</main>
+<div class="grid">
 
-<footer>© 2026 Arsam English Academy</footer>
+<details class="lesson">
+<summary><small>OKUMA 01</small><h3>The Ethics of Artificial Intelligence</h3><p>Yapay zekânın etik boyutu</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2>
+<p class="article">The rapid development of artificial intelligence has prompted a growing debate about the ethical principles that should govern its use. Although automated systems can improve efficiency and support complex decision-making, they may also reproduce existing inequalities if trained on biased data. Furthermore, the lack of transparency in certain algorithms makes it difficult to determine who should be held accountable when errors occur. Policymakers therefore face the challenge of establishing regulations that protect individuals without unnecessarily restricting technological innovation. Ultimately, the responsible development of AI requires collaboration between engineers, legal experts and society as a whole.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table>
+<tr><th>English</th><th>Türkçe</th></tr>
+<tr><td>prompt</td><td>gündeme getirmek</td></tr><tr><td>govern</td><td>düzenlemek</td></tr><tr><td>bias</td><td>önyargı</td></tr><tr><td>transparency</td><td>şeffaflık</td></tr><tr><td>accountable</td><td>hesap verebilir</td></tr><tr><td>restrict</td><td>kısıtlamak</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. What is a potential problem with AI systems?</b><label><input type="radio" name="q1" value="a"> A) They always operate slowly</label><label><input type="radio" name="q1" value="b"> B) They may reproduce existing inequalities</label><label><input type="radio" name="q1" value="c"> C) They eliminate every human error</label></div>
+<div class="question"><b>2. Why can accountability become difficult?</b><label><input type="radio" name="q2" value="a"> A) Some algorithms lack transparency</label><label><input type="radio" name="q2" value="b"> B) AI systems are always public</label><label><input type="radio" name="q2" value="c"> C) Regulations are unnecessary</label></div>
+<div class="question"><b>3. What does responsible AI development require?</b><label><input type="radio" name="q3" value="a"> A) Cooperation across different fields</label><label><input type="radio" name="q3" value="b"> B) Stopping all innovation</label><label><input type="radio" name="q3" value="c"> C) Removing all regulations</label></div>
+<button onclick="checkTest(this,['b','a','a'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
 
-<script>
-const lessons = [
-{
-title:"The Ethics of Artificial Intelligence",
-tr:"Yapay zekânın etik boyutu",
-text:"The rapid development of artificial intelligence has prompted a growing debate about the ethical principles that should govern its use. Although automated systems can improve efficiency and support complex decision-making, they may also reproduce existing inequalities if trained on biased data. Furthermore, the lack of transparency in certain algorithms makes it difficult to determine who should be held accountable when errors occur. Policymakers therefore face the challenge of establishing regulations that protect individuals without unnecessarily restricting technological innovation. Ultimately, the responsible development of AI requires collaboration between engineers, legal experts and society as a whole.",
-words:[["prompt","gündeme getirmek"],["govern","yönetmek, düzenlemek"],["bias","önyargı"],["transparency","şeffaflık"],["accountable","hesap verebilir"],["restrict","kısıtlamak"]],
-questions:[
-["What is one potential problem with AI systems?",["They always operate slowly","They may reproduce existing inequalities","They eliminate every human error"],1],
-["Why can accountability become difficult?",["Some algorithms lack transparency","AI systems are always public","Regulations are unnecessary"],0],
-["What does the writer suggest about responsible AI development?",["It should be left entirely to engineers","It requires cooperation across different fields","It should be stopped completely"],1]]
-},
-{
-title:"The Paradox of Modern Connectivity",
-tr:"Modern bağlantı çağının paradoksu",
-text:"Digital communication has made it possible to maintain relationships across geographical boundaries, yet increased connectivity does not necessarily result in deeper social relationships. Individuals may interact with hundreds of people online while experiencing a diminished sense of belonging in their immediate communities. This apparent contradiction suggests that the quality of interaction matters more than its frequency. Moreover, the constant availability of digital communication can create an expectation of immediate responses, leaving individuals with little opportunity for uninterrupted reflection. A more balanced approach would involve using technology deliberately rather than allowing it to determine the rhythm of everyday life.",
-words:[["paradox","paradoks, çelişki"],["connectivity","bağlantılılık"],["diminished","azalmış"],["belonging","aidiyet"],["contradiction","çelişki"],["deliberately","bilinçli olarak"]],
-questions:[
-["What is the central paradox described?",["Technology has disappeared","Greater connectivity does not guarantee deeper relationships","People communicate less than before"],1],
-["What does the writer emphasise about interaction?",["Its quality is more important than frequency","Its speed is the only important factor","It should always be digital"],0],
-["What approach does the writer favour?",["Constant availability","Avoiding every digital tool","Using technology consciously"],2]]
-},
-{
-title:"The Limits of Economic Growth",
-tr:"Ekonomik büyümenin sınırları",
-text:"Economic growth has traditionally been regarded as a primary indicator of national prosperity. However, an increasing number of economists question whether rising production and consumption can serve as sufficient measures of social progress. Economic expansion may generate employment and improve material living standards, but it can also intensify environmental degradation and widen income disparities. Consequently, alternative approaches have emerged that place greater emphasis on sustainability, public health and social equality. The debate does not necessarily imply that growth should be abandoned; rather, it challenges policymakers to reconsider what economic success should ultimately achieve.",
-words:[["prosperity","refah"],["sufficient","yeterli"],["expansion","genişleme"],["degradation","bozulma"],["disparity","eşitsizlik"],["abandon","terk etmek"]],
-questions:[
-["What do some economists question?",["Whether growth alone measures social progress","Whether employment is necessary","Whether production exists"],0],
-["What can economic expansion intensify?",["Environmental protection","Income disparities","Social equality"],1],
-["What is the writer's main argument?",["All economic growth should end","Consumption should always increase","Economic success should be reconsidered"],2]]
-},
-{
-title:"Language, Identity and Power",
-tr:"Dil, kimlik ve güç",
-text:"Language is far more than a means of exchanging information; it is closely connected to identity, social status and political power. The dominance of certain languages in international institutions and academic publications can provide their speakers with considerable advantages. At the same time, speakers of less widely used languages may find their cultural perspectives underrepresented. Language preservation is therefore not merely a matter of maintaining vocabulary or grammar. It also involves protecting collective memory, traditional knowledge and the right of communities to express their identities. Linguistic diversity should consequently be recognised as an important component of cultural heritage.",
-words:[["dominance","hâkimiyet"],["considerable","kayda değer"],["underrepresented","yeterince temsil edilmeyen"],["preservation","koruma"],["collective","kolektif"],["linguistic","dilbilimsel"]],
-questions:[
-["What is language closely connected to?",["Identity and social power","Weather conditions","Economic inflation only"],0],
-["What may happen to speakers of less widely used languages?",["They control international institutions","Their perspectives may be underrepresented","They automatically gain advantages"],1],
-["What does language preservation protect?",["Only grammar rules","Only modern expressions","Cultural memory and community identity"],2]]
-},
-{
-title:"The Psychology of Decision-Making",
-tr:"Karar vermenin psikolojisi",
-text:"Human decision-making is often assumed to be a rational process in which individuals carefully evaluate available information before selecting the most beneficial option. In reality, decisions are frequently shaped by cognitive biases, emotional responses and previous experiences. For instance, people may place excessive importance on information that confirms their existing beliefs while overlooking contradictory evidence. This tendency, commonly known as confirmation bias, can distort judgement in both personal and professional contexts. Developing awareness of such mental shortcuts does not eliminate them entirely, but it can encourage more deliberate evaluation and reduce the likelihood of impulsive decisions.",
-words:[["assume","varsaymak"],["evaluate","değerlendirmek"],["cognitive","bilişsel"],["bias","önyargı"],["contradictory","çelişkili"],["impulsive","dürtüsel"]],
-questions:[
-["How are decisions often influenced?",["Only by mathematical calculations","By biases, emotions and experiences","Only by external rules"],1],
-["What is confirmation bias?",["Seeking information that supports existing beliefs","Rejecting all personal opinions","Remembering every detail equally"],0],
-["What can awareness of mental shortcuts achieve?",["Remove all human errors","Guarantee perfect decisions","Encourage more deliberate evaluation"],2]]
-},
-{
-title:"The Future of Higher Education",
-tr:"Yükseköğretimin geleceği",
-text:"Higher education institutions are under increasing pressure to adapt to a rapidly changing professional environment. While traditional academic disciplines remain valuable, employers increasingly seek individuals who can combine specialised knowledge with transferable skills such as communication, adaptability and analytical reasoning. Online learning platforms have also expanded access to educational resources, although access alone does not guarantee meaningful learning. Universities must therefore reconsider how they assess students and connect theoretical knowledge with practical challenges. Their long-term relevance may depend on their ability to cultivate independent thinkers rather than simply transmit established information.",
-words:[["institution","kurum"],["transferable","aktarılabilir"],["adaptability","uyum sağlama yeteneği"],["analytical","analitik"],["assess","değerlendirmek"],["cultivate","geliştirmek, beslemek"]],
-questions:[
-["What do employers increasingly seek?",["Only academic certificates","Specialised knowledge and transferable skills","Memorisation without application"],1],
-["What does access to online resources fail to guarantee?",["Meaningful learning","Internet availability","Educational content"],0],
-["What may determine universities' future relevance?",["Avoiding practical challenges","Removing academic disciplines","Developing independent thinkers"],2]]
-},
-{
-title:"Environmental Responsibility and Individual Action",
-tr:"Çevresel sorumluluk ve bireysel eylem",
-text:"Environmental challenges are frequently discussed in terms of government policy and corporate responsibility. Nevertheless, individual behaviour also contributes to broader patterns of consumption and resource use. Choosing public transport, reducing food waste and purchasing durable products may appear insignificant when considered separately. However, collective changes in behaviour can influence markets and encourage institutions to adopt more sustainable practices. It would be misleading, however, to suggest that personal choices alone can resolve structural environmental problems. Meaningful progress requires individual commitment alongside effective regulation and substantial investment in sustainable infrastructure.",
-words:[["consumption","tüketim"],["durable","dayanıklı"],["insignificant","önemsiz"],["collective","toplu"],["structural","yapısal"],["commitment","bağlılık"]],
-questions:[
-["What can individual behaviour influence?",["Consumption and resource use","Only international law","The climate independently"],0],
-["How can collective behavioural changes affect markets?",["They can encourage sustainable practices","They eliminate all regulation","They prevent investment"],0],
-["What does the writer argue is necessary?",["Individual action alone","Government action alone","Individual commitment and structural measures"],2]]
-},
-{
-title:"The Influence of Social Media on Public Opinion",
-tr:"Sosyal medyanın kamuoyu üzerindeki etkisi",
-text:"Social media platforms have transformed the ways in which public opinion is formed and expressed. By enabling information to circulate rapidly, they allow individuals and organisations to draw attention to issues that might otherwise receive limited coverage. However, the same mechanisms can amplify misleading claims and reinforce ideological divisions. Recommendation algorithms often prioritise content that generates engagement, which may not necessarily be the most accurate or balanced information. Understanding the influence of these platforms therefore requires more than simply examining individual posts; it also involves analysing the technological and commercial systems that determine what users are exposed to.",
-words:[["circulate","dolaşıma girmek"],["coverage","haber kapsamı"],["amplify","güçlendirmek"],["reinforce","pekiştirmek"],["prioritise","öncelik vermek"],["exposure","maruz kalma"]],
-questions:[
-["What positive function of social media is mentioned?",["It prevents public debate","It draws attention to overlooked issues","It guarantees accurate reporting"],1],
-["What may recommendation algorithms prioritise?",["Content generating engagement","Content with no audience","Only academic research"],0],
-["What should analysis of social media include?",["Individual posts only","Users' personal preferences only","The systems shaping information exposure"],2]]
-},
-{
-title:"Cultural Heritage in a Globalised World",
-tr:"Küreselleşmiş dünyada kültürel miras",
-text:"Globalisation has increased the movement of people, ideas and cultural products across national borders. Although this exchange can encourage mutual understanding, it may also place pressure on local traditions and minority languages. Cultural heritage should not be understood as something fixed or resistant to change. Instead, it evolves as communities reinterpret inherited practices in response to contemporary circumstances. Effective preservation therefore requires a balance between continuity and adaptation. Rather than isolating traditions from modern life, communities can ensure their survival by allowing them to remain relevant to younger generations.",
-words:[["mutual","karşılıklı"],["minority","azınlık"],["inherited","miras alınmış"],["reinterpret","yeniden yorumlamak"],["continuity","süreklilik"],["adaptation","uyum sağlama"]],
-questions:[
-["What can globalisation encourage?",["Mutual cultural understanding","The disappearance of all borders","The end of cultural exchange"],0],
-["How does the text describe cultural heritage?",["As completely unchangeable","As something that evolves","As irrelevant to younger people"],1],
-["What approach does the writer recommend?",["Separating traditions from modern life","Rejecting all new ideas","Balancing continuity and adaptation"],2]]
-},
-{
-title:"The Role of Ethics in Scientific Progress",
-tr:"Bilimsel ilerlemede etiğin rolü",
-text:"Scientific progress has the potential to address some of humanity's most pressing challenges, from disease prevention to environmental protection. Yet the ability to develop a technology does not automatically establish that its use is ethically justified. Research involving human participants, genetic modification and emerging surveillance technologies raises difficult questions about consent, fairness and unintended consequences. Ethical frameworks provide a basis for evaluating these concerns, although they must evolve as scientific capabilities expand. Responsible innovation therefore requires researchers to consider not only what can be achieved, but also who may benefit and who may be exposed to harm.",
-words:[["pressing","acil, önemli"],["justify","haklı çıkarmak"],["consent","rıza"],["fairness","adalet"],["unintended","istenmeyen"],["framework","çerçeve"]],
-questions:[
-["What does scientific capability fail to establish?",["That an application is ethically justified","That research is possible","That technology can develop"],0],
-["Which issues are mentioned?",["Fashion and entertainment","Consent and fairness","Tourism and transport"],1],
-["What should responsible innovation consider?",["Only technical achievement","Only financial profit","Benefits and possible harms"],2]]
-},
-{
-title:"Why Historical Memory Matters",
-tr:"Tarihsel hafızanın önemi",
-text:"Collective historical memory influences how societies understand their present circumstances and imagine their future. Public monuments, museums, archives and educational institutions all contribute to the ways in which the past is represented. However, historical narratives are not always neutral; they may reflect the priorities and perspectives of those who produce them. Examining different sources can reveal experiences that have previously been marginalised or excluded. A mature understanding of history therefore requires both respect for evidence and a willingness to question established interpretations. Remembering the past should not prevent societies from changing, but it can help them recognise the consequences of earlier decisions.",
-words:[["collective","kolektif"],["archive","arşiv"],["narrative","anlatı"],["marginalised","marjinalleştirilmiş"],["interpretation","yorum"],["consequence","sonuç"]],
-questions:[
-["What influences collective historical memory?",["Only private conversations","Monuments, museums and institutions","Weather conditions"],1],
-["Why should historical narratives be examined critically?",["They may reflect particular perspectives","They are always completely neutral","They contain no evidence"],0],
-["What can remembering the past help societies do?",["Avoid all future change","Ignore earlier decisions","Recognise the consequences of past decisions"],2]]
-},
-{
-title:"The Economics of Attention",
-tr:"Dikkat ekonomisi",
-text:"In the digital economy, human attention has become a valuable resource. Many online services are designed to keep users engaged for as long as possible because prolonged engagement can generate advertising revenue and valuable behavioural data. Notifications, personalised recommendations and continuously
+<details class="lesson">
+<summary><small>OKUMA 02</small><h3>The Paradox of Modern Connectivity</h3><p>Modern bağlantı çağının paradoksu</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Digital communication has made it possible to maintain relationships across geographical boundaries, yet increased connectivity does not necessarily result in deeper social relationships. Individuals may interact with hundreds of people online while experiencing a diminished sense of belonging in their immediate communities. This apparent contradiction suggests that the quality of interaction matters more than its frequency. Moreover, the constant availability of digital communication can create an expectation of immediate responses, leaving individuals with little opportunity for uninterrupted reflection. A more balanced approach would involve using technology deliberately rather than allowing it to determine the rhythm of everyday life.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>paradox</td><td>paradoks</td></tr><tr><td>connectivity</td><td>bağlantılılık</td></tr><tr><td>diminished</td><td>azalmış</td></tr><tr><td>belonging</td><td>aidiyet</td></tr><tr><td>contradiction</td><td>çelişki</td></tr><tr><td>deliberately</td><td>bilinçli olarak</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. What is the central paradox?</b><label><input type="radio" name="q4" value="a"> A) Technology has disappeared</label><label><input type="radio" name="q4" value="b"> B) Greater connectivity does not guarantee deeper relationships</label><label><input type="radio" name="q4" value="c"> C) People never communicate online</label></div>
+<div class="question"><b>2. What matters more than frequency?</b><label><input type="radio" name="q5" value="a"> A) Speed</label><label><input type="radio" name="q5" value="b"> B) Number of followers</label><label><input type="radio" name="q5" value="c"> C) Quality of interaction</label></div>
+<div class="question"><b>3. What approach is recommended?</b><label><input type="radio" name="q6" value="a"> A) Using technology consciously</label><label><input type="radio" name="q6" value="b"> B) Constant availability</label><label><input type="radio" name="q6" value="c"> C) Avoiding every digital tool</label></div>
+<button onclick="checkTest(this,['b','c','a'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><small>OKUMA 03</small><h3>The Limits of Economic Growth</h3><p>Ekonomik büyümenin sınırları</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Economic growth has traditionally been regarded as a primary indicator of national prosperity. However, an increasing number of economists question whether rising production and consumption can serve as sufficient measures of social progress. Economic expansion may generate employment and improve material living standards, but it can also intensify environmental degradation and widen income disparities. Consequently, alternative approaches have emerged that place greater emphasis on sustainability, public health and social equality. The debate does not necessarily imply that growth should be abandoned; rather, it challenges policymakers to reconsider what economic success should ultimately achieve.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>prosperity</td><td>refah</td></tr><tr><td>sufficient</td><td>yeterli</td></tr><tr><td>expansion</td><td>genişleme</td></tr><tr><td>degradation</td><td>bozulma</td></tr><tr><td>disparity</td><td>eşitsizlik</td></tr><tr><td>sustainability</td><td>sürdürülebilirlik</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. What do some economists question?</b><label><input type="radio" name="q7" value="a"> A) Whether growth alone measures social progress</label><label><input type="radio" name="q7" value="b"> B) Whether employment is necessary</label><label><input type="radio" name="q7" value="c"> C) Whether production exists</label></div>
+<div class="question"><b>2. What can economic expansion intensify?</b><label><input type="radio" name="q8" value="a"> A) Environmental protection</label><label><input type="radio" name="q8" value="b"> B) Income disparities</label><label><input type="radio" name="q8" value="c"> C) Social equality</label></div>
+<div class="question"><b>3. What is the main argument?</b><label><input type="radio" name="q9" value="a"> A) All economic growth should end</label><label><input type="radio" name="q9" value="b"> B) Consumption should always increase</label><label><input type="radio" name="q9" value="c"> C) Economic success should be reconsidered</label></div>
+<button onclick="checkTest(this,['a','b','c'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><small>OKUMA 04</small><h3>Language, Identity and Power</h3><p>Dil, kimlik ve güç</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Language is far more than a means of exchanging information; it is closely connected to identity, social status and political power. The dominance of certain languages in international institutions and academic publications can provide their speakers with considerable advantages. At the same time, speakers of less widely used languages may find their cultural perspectives underrepresented. Language preservation is therefore not merely a matter of maintaining vocabulary or grammar. It also involves protecting collective memory, traditional knowledge and the right of communities to express their identities. Linguistic diversity should consequently be recognised as an important component of cultural heritage.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>dominance</td><td>hâkimiyet</td></tr><tr><td>considerable</td><td>kayda değer</td></tr><tr><td>underrepresented</td><td>yeterince temsil edilmeyen</td></tr><tr><td>preservation</td><td>koruma</td></tr><tr><td>collective</td><td>kolektif</td></tr><tr><td>linguistic</td><td>dilbilimsel</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. What is language connected to?</b><label><input type="radio" name="q10" value="a"> A) Weather conditions</label><label><input type="radio" name="q10" value="b"> B) Identity and social power</label><label><input type="radio" name="q10" value="c"> C) Physical distance only</label></div>
+<div class="question"><b>2. What may happen to speakers of less widely used languages?</b><label><input type="radio" name="q11" value="a"> A) They control international institutions</label><label><input type="radio" name="q11" value="b"> B) They automatically gain advantages</label><label><input type="radio" name="q11" value="c"> C) Their perspectives may be underrepresented</label></div>
+<div class="question"><b>3. What does language preservation protect?</b><label><input type="radio" name="q12" value="a"> A) Only grammar rules</label><label><input type="radio" name="q12" value="b"> B) Only modern expressions</label><label><input type="radio" name="q12" value="c"> C) Cultural memory and community identity</label></div>
+<button onclick="checkTest(this,['b','c','c'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><small>OKUMA 05</small><h3>The Psychology of Decision-Making</h3><p>Karar vermenin psikolojisi</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Human decision-making is often assumed to be a rational process in which individuals carefully evaluate available information before selecting the most beneficial option. In reality, decisions are frequently shaped by cognitive biases, emotional responses and previous experiences. For instance, people may place excessive importance on information that confirms their existing beliefs while overlooking contradictory evidence. This tendency, commonly known as confirmation bias, can distort judgement in both personal and professional contexts. Developing awareness of such mental shortcuts does not eliminate them entirely, but it can encourage more deliberate evaluation and reduce the likelihood of impulsive decisions.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>assume</td><td>varsaymak</td></tr><tr><td>evaluate</td><td>değerlendirmek</td></tr><tr><td>cognitive</td><td>bilişsel</td></tr><tr><td>contradictory</td><td>çelişkili</td></tr><tr><td>deliberate</td><td>düşünülmüş</td></tr><tr><td>impulsive</td><td>dürtüsel</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. How are decisions often influenced?</b><label><input type="radio" name="q13" value="a"> A) Only mathematical calculations</label><label><input type="radio" name="q13" value="b"> B) Biases, emotions and experiences</label><label><input type="radio" name="q13" value="c"> C) Only external rules</label></div>
+<div class="question"><b>2. What is confirmation bias?</b><label><input type="radio" name="q14" value="a"> A) Seeking information that supports existing beliefs</label><label><input type="radio" name="q14" value="b"> B) Rejecting all personal opinions</label><label><input type="radio" name="q14" value="c"> C) Remembering every detail equally</label></div>
+<div class="question"><b>3. What can awareness of mental shortcuts achieve?</b><label><input type="radio" name="q15" value="a"> A) Remove all human errors</label><label><input type="radio" name="q15" value="b"> B) Guarantee perfect decisions</label><label><input type="radio" name="q15" value="c"> C) Encourage more deliberate evaluation</label></div>
+<button onclick="checkTest(this,['b','a','c'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><small>OKUMA 06</small><h3>The Future of Higher Education</h3><p>Yükseköğretimin geleceği</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Higher education institutions are under increasing pressure to adapt to a rapidly changing professional environment. While traditional academic disciplines remain valuable, employers increasingly seek individuals who can combine specialised knowledge with transferable skills such as communication, adaptability and analytical reasoning. Online learning platforms have also expanded access to educational resources, although access alone does not guarantee meaningful learning. Universities must therefore reconsider how they assess students and connect theoretical knowledge with practical challenges. Their long-term relevance may depend on their ability to cultivate independent thinkers rather than simply transmit established information.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>institution</td><td>kurum</td></tr><tr><td>transferable</td><td>aktarılabilir</td></tr><tr><td>adaptability</td><td>uyum yeteneği</td></tr><tr><td>analytical</td><td>analitik</td></tr><tr><td>assess</td><td>değerlendirmek</td></tr><tr><td>cultivate</td><td>geliştirmek</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<div class="question"><b>1. What do employers increasingly seek?</b><label><input type="radio" name="q16" value="a"> A) Only certificates</label><label><input type="radio" name="q16" value="b"> B) Specialised knowledge and transferable skills</label><label><input type="radio" name="q16" value="c"> C) Memorisation only</label></div>
+<div class="question"><b>2. What does access to online resources fail to guarantee?</b><label><input type="radio" name="q17" value="a"> A) Meaningful learning</label><label><input type="radio" name="q17" value="b"> B) Internet availability</label><label><input type="radio" name="q17" value="c"> C) Educational content</label></div>
+<div class="question"><b>3. What may determine universities' future relevance?</b><label><input type="radio" name="q18" value="a"> A) Avoiding practical challenges</label><label><input type="radio" name="q18" value="b"> B) Removing academic disciplines</label><label><input type="radio" name="q18" value="c"> C) Developing independent thinkers</label></div>
+<button onclick="checkTest(this,['b','a','c'])">Testi Kontrol Et</button><p class="result"></p></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><small>OKUMA 07</small><h3>Environmental Responsibility</h3><p>Çevresel sorumluluk</p><b>Makaleyi Aç →</b></summary>
+<div class="content">
+<div class="panel"><h2>Reading Text</h2><p class="article">Environmental challenges are frequently discussed in terms of government policy and corporate responsibility. Nevertheless, individual behaviour also contributes to broader patterns of consumption and resource use. Choosing public transport, reducing food waste and purchasing durable products may appear insignificant when considered separately. However, collective changes in behaviour can influence markets and encourage institutions to adopt more sustainable practices. It would be misleading, however, to suggest that personal choices alone can resolve structural environmental problems. Meaningful progress requires individual commitment alongside effective regulation and substantial investment in sustainable infrastructure.</p></div>
+<div class="panel"><h2>Kelime Listesi</h2><table><tr><th>English</th><th>Türkçe</th></tr><tr><td>consumption</td><td>tüketim</td></tr><tr><td>durable</td><td>dayanıklı</td></tr><tr><td>insignificant</td><td>önemsiz</td></tr><tr><td>collective</td><td>toplu</td></tr><tr><td>structural</td><td>yapısal</td></tr><tr><td>commitment</td><td>bağlılık</td></tr></table></div>
+<div class="panel"><h2>Reading Test</h2>
+<d
