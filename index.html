@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -502,8 +501,8 @@
   <header>
     <a href="#" class="logo">ARSAM <span>ENGLISH</span></a>
 
-    <!-- ÜÇ ÇİZGİLİ MENÜ -->
     <button
+      type="button"
       class="menu-button"
       id="menuButton"
       aria-label="Eğitim menüsünü aç"
@@ -728,33 +727,31 @@
 
   <script>
 
-    /* MENU OPEN AND CLOSE */
+    /* MENU OPEN AND CLOSE - FIXED */
 
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
 
-    menuButton.addEventListener("click", function (event) {
-
+    menuButton.onclick = function (event) {
+      event.preventDefault();
       event.stopPropagation();
 
       menuPanel.classList.toggle("open");
 
-      const isOpen = menuPanel.classList.contains("open");
+      menuButton.setAttribute(
+        "aria-expanded",
+        menuPanel.classList.contains("open")
+      );
+    };
 
-      menuButton.setAttribute("aria-expanded", isOpen);
-
-    });
-
-    menuPanel.addEventListener("click", function (event) {
+    menuPanel.onclick = function (event) {
       event.stopPropagation();
-    });
+    };
 
     document.addEventListener("click", function () {
-
       menuPanel.classList.remove("open");
 
       menuButton.setAttribute("aria-expanded", "false");
-
     });
 
     /* GENERAL ENGLISH AND EXAM MENUS */
@@ -947,4 +944,4 @@
 
             score++;
 
-            quizFeedback.textConte
+            quizFeedback.textContent = "Doğru cev
